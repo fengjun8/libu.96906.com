@@ -1,5 +1,3 @@
-import { PDF_ENGINES } from "../../config/constants.js";
-import { isMobile } from "../../shared/env.js";
 import { escapeHtml } from "../../shared/escape.js";
 import { populateVoiceSelect } from "../../ui/voiceSelect.js";
 
@@ -10,19 +8,8 @@ export function openEventSettingsModal({ store, eventService, speechService, mod
   const event = store.get("currentEvent");
   if (!event) return;
 
-  const mobile = isMobile();
   const [startDate = "", startTime = ""] = (event.startDateTime || "").split("T");
   const [endDate = "", endTime = ""] = (event.endDateTime || "").split("T");
-  const currentEngine = mobile ? "pdf-lib" : event.printOptions?.pdfEngine || "browser";
-
-  const engineRadios = PDF_ENGINES.map((engine) => {
-    const disabled = mobile && engine.desktopOnly;
-    return `
-      <label class="flex items-center gap-2 ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}">
-        <input type="radio" name="edit-pdf-engine" value="${escapeHtml(engine.id)}" class="themed-text-radio themed-ring" ${engine.id === currentEngine ? "checked" : ""} ${disabled ? "disabled" : ""}>
-        <span>${escapeHtml(engine.label)}</span>
-      </label>`;
-  }).join("");
 
   const content = `
     <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4 text-left">
@@ -76,15 +63,8 @@ export function openEventSettingsModal({ store, eventService, speechService, mod
           </div>
         </div>
         <div class="mt-4 pt-4">
-          <span class="block text-sm font-medium text-gray-700">PDF渲染方式</span>
-          <div class="space-y-2 text-sm text-gray-700 mt-2">
-            ${engineRadios}
-            ${
-              mobile
-                ? `<p class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded p-2">检测到移动端环境，仅支持 PDF-LIB.JS 引擎，浏览器打印已自动停用。</p>`
-                : `<p class="text-xs text-gray-500">浏览器另存为PDF文件较小，不兼容移动端（打印时请勾选“背景图形”）；PDF-LIB.JS 生成的文件稍大，支持多平台。</p>`
-            }
-          </div>
+          <span class="block text-sm font-medium text-gray-700">PDF 导出</span>
+          <p class="text-xs text-gray-500 mt-2">统一使用内置 PDF-LIB 引擎生成，兼容电脑与移动端；封面模板与字体样式可在「礼簿样式设置」中调整。</p>
         </div>
       </div>
     </div>`;
@@ -117,7 +97,6 @@ export function openEventSettingsModal({ store, eventService, speechService, mod
             endDateTime: `${contentEl.querySelector("#edit-end-date").value}T${contentEl.querySelector("#edit-end-time").value}`,
             recorder: contentEl.querySelector("#edit-event-recorder").value,
             hidePrivacy: contentEl.querySelector("#edit-hide-privacy").checked,
-            pdfEngine: mobile ? "pdf-lib" : contentEl.querySelector('input[name="edit-pdf-engine"]:checked')?.value || "browser",
           };
 
           const res = await eventService.updateEventSettings(patch);

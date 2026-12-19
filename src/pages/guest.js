@@ -65,12 +65,14 @@ function bootstrapGuestScreen() {
 
     revokeObjectUrl(activeAlipayUrl);
     activeAlipayUrl = alipayUrl;
-    alipayImg.src = alipayUrl || "";
+    if (alipayUrl) alipayImg.src = alipayUrl;
+    else alipayImg.removeAttribute("src");
     alipayContainer.style.display = alipayUrl ? "flex" : "none";
 
     revokeObjectUrl(activeWechatUrl);
     activeWechatUrl = wechatUrl;
-    wechatImg.src = wechatUrl || "";
+    if (wechatUrl) wechatImg.src = wechatUrl;
+    else wechatImg.removeAttribute("src");
     wechatContainer.style.display = wechatUrl ? "flex" : "none";
 
     customTextDisplay.innerHTML = sanitizedText;

@@ -47,34 +47,30 @@ export const DEFAULT_PRINT_OPTIONS = Object.freeze({
   printAppendix: true,
   printSummary: true,
   showCoverTitle: true,
-  pdfEngine: "browser",
 });
-
-/** PDF 引擎选项 */
-export const PDF_ENGINES = Object.freeze([
-  {
-    id: "browser",
-    label: "浏览器另存为PDF（文件小,不兼容移动端）",
-    desktopOnly: true,
-  },
-  {
-    id: "pdf-lib",
-    label: "PDF-LIB.JS引擎（文件稍大,兼容PC/移动端）",
-    desktopOnly: false,
-  },
-]);
 
 /** 静态资源路径（相对于根目录 HTML） */
 export const ASSETS = Object.freeze({
   pageBgFestive: "./assets/page-bg-festive.jpg",
   coverFrontFestive: "./assets/cover-front-festive.jpg",
   coverBackFestive: "./assets/cover-back-festive.jpg",
+  coverBackFestiveV2: "./assets/cover-back-festive-v2.jpg",
+  coverFrontWedding: "./assets/cover-front-wedding.jpg",
+  coverFrontWeddingLove: "./assets/cover-front-wedding-love.jpg",
+  coverFrontHousewarming: "./assets/cover-front-housewarming.jpg",
+  coverFrontLongevity: "./assets/cover-front-longevity.jpg",
+  coverFrontBirthday: "./assets/cover-front-birthday.jpg",
+  templateThumbClassic: "./assets/template-thumb-classic.jpg",
+  templateThumbWedding: "./assets/template-thumb-wedding.jpg",
+  templateThumbWeddingLove: "./assets/template-thumb-wedding-love.jpg",
+  templateThumbHousewarming: "./assets/template-thumb-housewarming.jpg",
+  templateThumbLongevity: "./assets/template-thumb-longevity.jpg",
+  templateThumbBirthday: "./assets/template-thumb-birthday.jpg",
+  templateThumbSolemn: "./assets/template-thumb-solemn.jpg",
   pageBgSolemn: "./assets/page-bg-solemn.jpg",
   coverFrontSolemn: "./assets/cover-front-solemn.jpg",
   coverBackSolemn: "./assets/cover-back-solemn.jpg",
-  qrWechatContact: "./assets/qr-wechat-contact.jpg",
-  qrWechatReward: "./assets/qr-wechat-reward.jpg",
-  fontMain: "./assets/MaShanZheng-Regular.ttf",
+  fontMain: "./assets/ARPLUKaiCN-Regular-Subset.ttf",
   fontLabel: "./assets/SourceHanSerifCN-Heavy-LabelSubset.ttf",
   fontFormal: "./assets/NotoSansSC-Medium-Subset.ttf",
 });

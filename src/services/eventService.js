@@ -170,7 +170,7 @@ export class EventService {
 
   /**
    * 更新事项基础设置（若修改起止时间则强制校验管理密码）
-   * @param {{ name: string, startDateTime: string, endDateTime: string, voiceName: string, recorder: string, minSpeechAmount: number, hidePrivacy: boolean, pdfEngine: string }} patch
+   * @param {{ name: string, startDateTime: string, endDateTime: string, voiceName: string, recorder: string, minSpeechAmount: number, hidePrivacy: boolean }} patch
    */
   async updateEventSettings(patch) {
     const current = this.store.get("currentEvent");
@@ -203,10 +203,7 @@ export class EventService {
       recorder: String(patch.recorder || "").trim(),
       minSpeechAmount: Math.max(0, parseFloat(patch.minSpeechAmount) || 0),
       hidePrivacy: Boolean(patch.hidePrivacy),
-      printOptions: {
-        ...mergePrintOptions(current.printOptions),
-        pdfEngine: patch.pdfEngine || "browser",
-      },
+      printOptions: mergePrintOptions(current.printOptions),
     });
 
     try {

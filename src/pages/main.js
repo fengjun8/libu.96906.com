@@ -28,7 +28,6 @@ import { PasswordCache, SessionStorage } from "../infra/storage.js";
 import { AuthService } from "../services/authService.js";
 import { BackupService } from "../services/backupService.js";
 import { EventService } from "../services/eventService.js";
-import { createBrowserPrintExporter } from "../services/export/browserPrintExporter.js";
 import { createExcelExporter } from "../services/export/excelExporter.js";
 import { ExportService } from "../services/export/exportService.js";
 import { createPdfLibExporter } from "../services/export/pdfLibExporter.js";
@@ -61,7 +60,6 @@ async function bootstrap() {
   const store = createAppStore();
   const bus = new EventBus();
   const exportRegistry = new Registry("exporters")
-    .register("browser", createBrowserPrintExporter())
     .register("pdf-lib", createPdfLibExporter({ assetCache, localFonts }))
     .register("excel", createExcelExporter());
 
@@ -174,10 +172,7 @@ async function bootstrap() {
   };
 
   const runChunkExport = async (chunk) => {
-    const engineId = exportService.getActivePrintEngineId();
-    if (engineId === "pdf-lib") {
-      showToast("正在生成 PDF 文件，请稍候...", "info");
-    }
+    showToast("正在生成 PDF 文件，请稍候...", "info");
     const res = await exportService.runPrintExport(chunk);
     if (res.ok) {
       if (res.warning) showToast(res.warning, "warning", 8000);
@@ -211,7 +206,7 @@ async function bootstrap() {
   };
 
   const showEndedReminder = () => {
-    const message = `当前事项已结束，为确保数据安全，强烈建议您尽快通过【<strong>导出为 Excel</strong>】或【<strong>打印/另存为PDF</strong>】功能，将礼金数据完整备份至您的电脑或者微信。<br>
+    const message = `当前事项已结束，为确保数据安全，强烈建议您尽快通过【<strong>导出为 Excel</strong>】或【<strong>导出 PDF</strong>】功能，将礼金数据完整备份至您的电脑或者微信。<br>
       <span class="text-sm text-gray-600">原因：时间长了，存储空间可能会因浏览器清理、缓存清除等操作被重置，导致数据意外丢失。</span>`;
     setTimeout(() => {
       modal.open({
@@ -229,7 +224,6 @@ async function bootstrap() {
   };
 
   const showSetupScreen = async () => {
-    headerView.applyTheme(DEFAULT_THEME_ID);
     setupView.resetDefaults();
     showScreen("setup");
     await setupView.refreshEventList();
@@ -252,11 +246,8 @@ async function bootstrap() {
 
   const headerView = new HeaderView({
     titleEl: $("current-event-title"),
-    triggerEl: $("event-switcher-trigger"),
-    dropdownEl: $("event-dropdown"),
-    supportBtn: $("support-btn"),
+    toolbarEl: $("event-toolbar"),
     bus,
-    modal,
     handlers: {
       switch: () => goToSetupScreen(),
       backup: () => openBackupModal({ store, backupService, modal, notify: showToast }),

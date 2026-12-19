@@ -291,91 +291,41 @@ describe("GiftService 解密守卫与切换取消", () => {
     }
   });
 
-  it("HeaderView 在白事主题下移除右上角支持按钮且禁止打开弹窗，切回喜事或离开事项后恢复原位", () => {
-    const makeNode = (id) => ({
-      id,
-      parentNode: null,
-      hidden: false,
-      innerHTML: "",
-      textContent: "",
-      classList: {
-        set: new Set(),
-        add(c) { this.set.add(c); },
-        remove(c) { this.set.delete(c); },
-        toggle(c) { this.set.has(c) ? this.set.delete(c) : this.set.add(c); },
-        contains(c) { return this.set.has(c); },
+  it("HeaderView 响应事项标题更新并在功能工具栏触发对应动作", () => {
+    const titleEl = { textContent: "" };
+    let clickHandler = null;
+    const toolbarEl = {
+      addEventListener(type, handler) {
+        if (type === "click") clickHandler = handler;
       },
-      addEventListener() {},
-      replaceWith(next) {
-        const p = this.parentNode;
-        if (!p) return;
-        const idx = p.children.indexOf(this);
-        if (idx !== -1) {
-          p.children[idx] = next;
-          next.parentNode = p;
-          this.parentNode = null;
-        }
+    };
+    const bus = new EventBus();
+    const calls = [];
+    new HeaderView({
+      titleEl,
+      toolbarEl,
+      bus,
+      handlers: {
+        edit: () => calls.push("edit"),
+        "guest-screen": () => calls.push("guest-screen"),
       },
     });
-    const toolbar = { children: [] };
-    const append = (n) => { n.parentNode = toolbar; toolbar.children.push(n); return n; };
-    const supportBtn = append(makeNode("support-btn"));
-    supportBtn.hidden = true;
-    const fullscreenBtn = append(makeNode("fullscreen-btn"));
 
-    const prevDocument = globalThis.document;
-    const prevWindow = globalThis.window;
-    globalThis.document = { createComment: () => makeNode("comment-anchor") };
-    globalThis.window = { addEventListener() {} };
-    try {
-      const bus = new EventBus();
-      let modalOpened = 0;
-      const modal = {
-        open() {
-          modalOpened += 1;
-          return { contentEl: { querySelectorAll: () => [] } };
-        },
-      };
-      const header = new HeaderView({
-        titleEl: makeNode("title"),
-        triggerEl: makeNode("trigger"),
-        dropdownEl: makeNode("dropdown"),
-        supportBtn,
-        bus,
-        modal,
-        handlers: {},
-      });
+    bus.emit(APP_EVENTS.EVENT_ENTERED, { event: { name: "婚宴" } });
+    assert.equal(titleEl.textContent, "婚宴");
+    bus.emit(APP_EVENTS.EVENT_UPDATED, { event: { name: "寿宴" } });
+    assert.equal(titleEl.textContent, "寿宴");
 
-      // 初始化完成前保持未挂载，避免刷新白事页面闪烁
-      assert.equal(supportBtn.parentNode, null);
-      assert.equal(toolbar.children.includes(supportBtn), false);
-
-      // 首页 / 喜事事项：挂载在全屏按钮之前
-      header.applyTheme("theme-festive");
-      assert.deepEqual(toolbar.children, [supportBtn, fullscreenBtn]);
-      assert.equal(supportBtn.hidden, false);
-      header.openSupportModal();
-      assert.equal(modalOpened, 1);
-
-      // 进入白事事项：从 DOM 卸载且无法打开弹窗
-      bus.emit(APP_EVENTS.EVENT_ENTERED, { event: { name: "追悼会", theme: "theme-solemn" } });
-      assert.equal(supportBtn.parentNode, null);
-      assert.equal(toolbar.children.includes(supportBtn), false);
-      assert.equal(toolbar.children[1], fullscreenBtn);
-      header.openSupportModal();
-      assert.equal(modalOpened, 1);
-
-      // 离开事项返回首页：恢复原位
-      bus.emit(APP_EVENTS.EVENT_LEFT, {});
-      assert.deepEqual(toolbar.children, [supportBtn, fullscreenBtn]);
-      assert.equal(supportBtn.hidden, false);
-
-      // 喜事中导入白事备份（EVENT_STYLE_CHANGED）：再次卸载
-      bus.emit(APP_EVENTS.EVENT_STYLE_CHANGED, { event: { name: "追悼会", theme: "theme-solemn" } });
-      assert.equal(supportBtn.parentNode, null);
-    } finally {
-      globalThis.document = prevDocument;
-      globalThis.window = prevWindow;
-    }
+    let prevented = false;
+    clickHandler({
+      preventDefault: () => {
+        prevented = true;
+      },
+      target: {
+        closest: (selector) => (selector === "[data-header-action]" ? { dataset: { headerAction: "edit" } } : null),
+      },
+    });
+    assert.equal(prevented, true);
+    assert.deepEqual(calls, ["edit"]);
   });
 });

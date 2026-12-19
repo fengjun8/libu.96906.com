@@ -12,7 +12,6 @@ export const THEMES = Object.freeze([
     giftLabel: "贺礼",
     giftItemLabel: "礼品",
     primaryHex: "#cc0000",
-    showSupportButton: true,
     assets: Object.freeze({
       pageBg: ASSETS.pageBgFestive,
       coverFront: ASSETS.coverFrontFestive,
@@ -42,7 +41,6 @@ export const THEMES = Object.freeze([
     giftLabel: "礼金",
     giftItemLabel: "礼品",
     primaryHex: "#374151",
-    showSupportButton: false,
     assets: Object.freeze({
       pageBg: ASSETS.pageBgSolemn,
       coverFront: ASSETS.coverFrontSolemn,

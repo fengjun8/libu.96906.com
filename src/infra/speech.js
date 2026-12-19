@@ -1,5 +1,8 @@
 import { hasSpeechApi } from "../shared/env.js";
 
+// 旧版机械音中文语音包，不在音色列表中展示
+const EXCLUDED_VOICE_PREFIXES = ["microsoft huihui", "microsoft kangkang", "microsoft yaoyao"];
+
 /**
  * Web Speech API 适配层
  */
@@ -22,7 +25,11 @@ export class SpeechAdapter {
    * @returns {SpeechSynthesisVoice[]}
    */
   getChineseVoices() {
-    return this.getAllVoices().filter((v) => String(v.lang || "").toLowerCase().startsWith("zh"));
+    return this.getAllVoices().filter((v) => {
+      if (!String(v.lang || "").toLowerCase().startsWith("zh")) return false;
+      const name = String(v.name || "").trim().toLowerCase();
+      return !EXCLUDED_VOICE_PREFIXES.some((prefix) => name.startsWith(prefix));
+    });
   }
 
   /**

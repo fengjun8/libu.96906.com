@@ -135,7 +135,7 @@ describe("stats 与 PDF 数据预处理", () => {
   it("ExportService 支持按传入的自定义顺序/筛选列表准备并导出 PDF", async () => {
     const exported = [];
     const state = {
-      currentEvent: { id: 1, name: "婚宴", printOptions: { pdfEngine: "browser" } },
+      currentEvent: { id: 1, name: "婚宴", printOptions: {} },
       gifts,
       isExporting: false,
       totalAmountCache: 350.6,
@@ -149,7 +149,7 @@ describe("stats 与 PDF 数据预处理", () => {
       store,
       bus: { emit: () => {} },
       registry: {
-        has: (id) => id === "browser",
+        has: (id) => id === "pdf-lib",
         get: () => ({
           export: async (payload) => {
             exported.push(payload);

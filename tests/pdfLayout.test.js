@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { describe, it } from "node:test";
 import { ASSETS, CONFIG } from "../src/config/constants.js";
+import { getPdfTemplatesForTheme, PDF_TEMPLATES, resolvePdfTemplate } from "../src/config/pdfTemplates.js";
 import { getTheme, THEMES } from "../src/config/themes.js";
 import { APP_EVENTS, EventBus } from "../src/core/eventBus.js";
 import { createAppStore } from "../src/core/store.js";
@@ -13,7 +14,6 @@ import {
   STYLE_FIELD_CONFIGS,
 } from "../src/domain/style.js";
 import { EventAssetCache } from "../src/infra/imageCache.js";
-import { waitForPrintResources } from "../src/services/export/browserPrintExporter.js";
 import { GuestSyncService } from "../src/services/guestSyncService.js";
 import { GiftRegistryPDF } from "../src/services/export/pdf/generator.js";
 import { processPdfData, renderGiftsPages } from "../src/services/export/pdf/pageRenderers.js";
@@ -40,6 +40,28 @@ describe("静态资源与主题配置一致性", () => {
       assert.doesNotMatch(relPath, /\/(bg|cover1|cover2|addme|support)\.jpg$/);
     }
     assert.ok(existsSync(new URL("./vendor/gridjs-mermaid.min.css", ROOT)));
+  });
+
+  it("PDF 模板：按主题过滤可用模板并回退默认，新封面/封底/缩略图资源均存在", () => {
+    const festive = getPdfTemplatesForTheme("theme-festive");
+    const solemn = getPdfTemplatesForTheme("theme-solemn");
+    assert.ok(festive.length >= 6);
+    assert.equal(solemn.length, 1);
+    assert.equal(solemn[0].id, "solemn");
+    assert.ok(festive.some((t) => t.id === "wedding" && t.hasBuiltInCoverTitle));
+    assert.ok(festive.some((t) => t.id === "housewarming" && t.coverFront.includes("housewarming")));
+    assert.ok(festive.some((t) => t.id === "longevity" && t.coverFront.includes("longevity")));
+    assert.ok(festive.some((t) => t.id === "birthday" && t.coverFront.includes("birthday")));
+    for (const t of PDF_TEMPLATES) {
+      for (const key of ["coverFront", "coverBack", "pageBg", "thumb"]) {
+        assert.ok(existsSync(new URL(t[key], ROOT)), `模板 ${t.id} 资源缺失: ${t[key]}`);
+      }
+    }
+    assert.equal(resolvePdfTemplate({ theme: "theme-festive" }).id, "classic");
+    assert.equal(resolvePdfTemplate({ theme: "theme-festive", pdfTemplate: "wedding" }).id, "wedding");
+    // 跨主题或无效模板自动回退
+    assert.equal(resolvePdfTemplate({ theme: "theme-solemn", pdfTemplate: "wedding" }).id, "solemn");
+    assert.equal(resolvePdfTemplate({ theme: "theme-festive", pdfTemplate: "not-exist" }).id, "classic");
   });
 
   it("喜事与白事主题拥有各自独立的封面/背景/封底资源且白事封面字色为浅色", () => {
@@ -431,25 +453,14 @@ describe("语音播报提示与自定义 PDF 字体缓存", () => {
     assert.ok(vLines[0].end.y < vLines[1].end.y);
   });
 
-  it("ThemeApplier 仅按当前主题预加载一次资源，waitForPrintResources 等待 decode 与 fonts.ready", async () => {
+  it("ThemeApplier 仅按当前主题预加载一次资源并完成解码", async () => {
     const prevDoc = globalThis.document;
     const prevImg = globalThis.Image;
     const prevRaf = globalThis.requestAnimationFrame;
 
     const loaded = [];
     let decoded = 0;
-    let fontsResolved = false;
-    globalThis.document = {
-      body: { className: "" },
-      fonts: {
-        ready: new Promise((resolve) =>
-          setTimeout(() => {
-            fontsResolved = true;
-            resolve();
-          }, 10)
-        ),
-      },
-    };
+    globalThis.document = { body: { className: "" } };
     globalThis.Image = class FakeImage {
       set src(val) {
         this._src = val;
@@ -480,14 +491,7 @@ describe("语音播报提示与自定义 PDF 字体缓存", () => {
 
       await new Promise((resolve) => setTimeout(resolve, 15));
       assert.equal(decoded, 3);
-
-      loaded.length = 0;
-      decoded = 0;
-      await waitForPrintResources(["./assets/page-bg-solemn.jpg", "./assets/page-bg-solemn.jpg", "./assets/cover-front-solemn.jpg"], 1000);
-      assert.equal(loaded.length, 2); // 去重
-      assert.equal(decoded, 2);
-      assert.equal(fontsResolved, true);
-      assert.equal(rafCalls, 2);
+      assert.equal(rafCalls, 0);
     } finally {
       globalThis.document = prevDoc;
       globalThis.Image = prevImg;
@@ -495,7 +499,7 @@ describe("语音播报提示与自定义 PDF 字体缓存", () => {
     }
   });
 
-  it("默认字体规则：PDF 姓名/金额默认马善政、标签思源宋体，自定义字体仅在显式选择时覆盖并同步副屏", async () => {
+  it("默认字体规则：PDF 正文（姓名/金额/标签/页脚等）全部默认楷体（AR PL UKai CN 子集），自定义字体仅在显式选择时覆盖并同步副屏", async () => {
     const prevWin = globalThis.window;
     const prevFetch = globalThis.fetch;
     globalThis.window = { PDFLib: { rgb: (r, g, b) => ({ r, g, b }) } };
@@ -503,54 +507,27 @@ describe("语音播报提示与自定义 PDF 字体缓存", () => {
       const defaultPdf = new GiftRegistryPDF({});
       assert.equal(defaultPdf.options.mainFontUrl, ASSETS.fontMain);
       assert.equal(defaultPdf.options.amountFontUrl, ASSETS.fontMain);
-      assert.equal(defaultPdf.options.giftLabelFontUrl, ASSETS.fontLabel);
-      assert.equal(defaultPdf.options.formalFontUrl, ASSETS.fontFormal);
+      assert.equal(defaultPdf.options.giftLabelFontUrl, ASSETS.fontMain);
+      assert.equal(defaultPdf.options.formalFontUrl, ASSETS.fontMain);
+      assert.equal(defaultPdf.options.backupFontUrl, ASSETS.fontFormal);
+      assert.match(ASSETS.fontMain, /ARPLUKaiCN/);
+      const mainFont = require("../vendor/fontkit.umd.min.js").create(readFileSync(new URL(ASSETS.fontMain, ROOT)));
+      assert.equal(mainFont.familyName, "AR PL UKai CN");
+      for (const ch of "礼簿贺礼礼金壹贰叁肆伍陆柒捌玖拾佰仟万亿元整") {
+        assert.equal(mainFont.hasGlyphForCodePoint(ch.codePointAt(0)), true, `楷体字库缺少字符: ${ch}`);
+      }
 
-    // 验证样式配置标签与 CSS 声明
+    // 验证样式配置标签
     const nameCfg = STYLE_FIELD_CONFIGS.find((c) => c.key === "name");
     const typeCfg = STYLE_FIELD_CONFIGS.find((c) => c.key === "type");
     const amountCfg = STYLE_FIELD_CONFIGS.find((c) => c.key === "amountChinese");
-    assert.match(nameCfg.defaultFontLabel, /楷体.*马善政/);
-    assert.match(amountCfg.defaultFontLabel, /楷体.*马善政/);
-    assert.match(typeCfg.defaultFontLabel, /思源宋体/);
-
-    const tokensCss = readFileSync(new URL("styles/tokens.css", ROOT), "utf8");
-    const printCss = readFileSync(new URL("styles/print.css", ROOT), "utf8");
-    assert.match(tokensCss, /@font-face\s*\{[^}]*font-family:\s*"Ma Shan Zheng"[^}]*font-weight:\s*400 700/s);
-    assert.match(printCss, /--print-default-calligraphy-font:\s*"Ma Shan Zheng"/);
-    assert.match(printCss, /\.name-cell \.name[\s\S]*?var\(--custom-name-font,\s*var\(--print-default-calligraphy-font\)\)/);
-    assert.match(printCss, /\.amount-chinese[\s\S]*?var\(--custom-amount-chinese-font,\s*var\(--print-default-calligraphy-font\)\)/);
-    assert.match(printCss, /\.gift-item-text[\s\S]*?var\(--custom-amount-chinese-font,\s*var\(--print-default-calligraphy-font\)\)/);
+    assert.match(nameCfg.defaultFontLabel, /楷体/);
+    assert.match(amountCfg.defaultFontLabel, /楷体/);
+    assert.match(typeCfg.defaultFontLabel, /楷体/);
 
     // 验证 formatCssFontFamily 引号/反斜杠转义
     assert.equal(formatCssFontFamily('My "Font" \\1'), '"My \\"Font\\" \\\\1"');
     assert.equal(formatCssFontFamily("   "), null);
-
-    // 验证 waitForPrintResources 主动触发 document.fonts.load（去重且容忍失败）
-    const prevDoc = globalThis.document;
-    const prevRaf = globalThis.requestAnimationFrame;
-    const loadedFonts = [];
-    globalThis.document = {
-      fonts: {
-        load: (spec) => {
-          loadedFonts.push(spec);
-          return spec.includes("Missing") ? Promise.reject(new Error("404")) : Promise.resolve([]);
-        },
-        ready: Promise.resolve(),
-      },
-    };
-    globalThis.requestAnimationFrame = (cb) => queueMicrotask(cb);
-    try {
-      await waitForPrintResources([], 1000, [
-        '400 24px "Ma Shan Zheng"',
-        '400 24px "Ma Shan Zheng"',
-        '900 24px "Missing"',
-      ]);
-      assert.deepEqual(loadedFonts, ['400 24px "Ma Shan Zheng"', '900 24px "Missing"']);
-    } finally {
-      globalThis.document = prevDoc;
-      globalThis.requestAnimationFrame = prevRaf;
-    }
 
     // 验证 GuestSyncService 订阅样式变更与进入事项并同步/清空 customFonts
     const store = createAppStore();

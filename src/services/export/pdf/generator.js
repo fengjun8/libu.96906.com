@@ -52,8 +52,9 @@ export class GiftRegistryPDF {
       giftItemLabel: "礼品",
       remarkDisplay: { address: true, relation: true, phone: true },
       mainFontUrl: ASSETS.fontMain,
-      giftLabelFontUrl: ASSETS.fontLabel,
-      formalFontUrl: ASSETS.fontFormal,
+      giftLabelFontUrl: ASSETS.fontMain,
+      formalFontUrl: ASSETS.fontMain,
+      backupFontUrl: ASSETS.fontFormal,
       itemsPerPage: CONFIG.ITEMS_PER_PAGE,
     };
 
@@ -117,6 +118,7 @@ export class GiftRegistryPDF {
     const amountFont = (await resolveFont(this.options.amountFontUrl, customBytes.amount)) || mainFont;
     const coverFont = (await resolveFont(this.options.coverFontUrl, customBytes.cover)) || formalFont;
     const remarkMetaFont = (await resolveFont(null, customBytes.remarkMeta)) || formalFont;
+    const backupFont = await resolveFont(this.options.backupFontUrl, null);
 
     let uploadedFallbackFont = null;
     if (this.options.fallbackFontBytes) {
@@ -127,7 +129,7 @@ export class GiftRegistryPDF {
       }
     }
 
-    const fallbackFonts = [...new Set([uploadedFallbackFont, formalFont, remarkMetaFont, amountFont, mainFont, giftLabelFont].filter(Boolean))];
+    const fallbackFonts = [...new Set([uploadedFallbackFont, backupFont, formalFont, remarkMetaFont, amountFont, mainFont, giftLabelFont].filter(Boolean))];
     const missingChars = new Set();
 
     const [bgBytes, coverBytes, backCoverBytes] = await Promise.all([

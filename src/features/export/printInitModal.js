@@ -1,52 +1,52 @@
-import { PDF_ENGINES } from "../../config/constants.js";
+import { getPdfTemplatesForTheme, resolvePdfTemplate } from "../../config/pdfTemplates.js";
 import { mergePrintOptions } from "../../domain/event.js";
-import { isMobile } from "../../shared/env.js";
 import { escapeHtml } from "../../shared/escape.js";
 
 /**
- * 首次打印初始化弹窗（确认记账人、PDF 渲染引擎及附页开关）
+ * 首次打印初始化弹窗（确认记账人、PDF 模板及附页开关）
  * @returns {Promise<boolean>}
  */
 export function openPrintInitModal({ store, exportService, modal, notify }) {
   const event = store.get("currentEvent");
   if (!event) return Promise.resolve(false);
 
-  const mobile = isMobile();
   const currentOptions = mergePrintOptions(event.printOptions);
-  const currentEngine = currentOptions.pdfEngine || "browser";
+  const templates = getPdfTemplatesForTheme(event.theme);
+  const currentTemplate = resolvePdfTemplate(event);
 
-  const engineHtml = mobile
-    ? `<p class="text-sm text-gray-600 bg-red-50 border border-red-200 rounded p-3">检测到移动端环境，系统将自动使用 <strong>PDF-LIB</strong> 引擎导出。</p>`
-    : `<div class="space-y-2">${PDF_ENGINES.map(
-        (eng) => `
-          <label class="flex items-center gap-2 cursor-pointer">
-            <input type="radio" name="print-engine-select" value="${escapeHtml(eng.id)}" class="themed-text-radio themed-ring" ${eng.id === currentEngine ? "checked" : ""}>
-            <span class="text-sm">${escapeHtml(eng.label)}</span>
-          </label>`
-      ).join("")}</div>`;
+  const templateOptions = templates
+    .map(
+      (t) =>
+        `<option value="${escapeHtml(t.id)}" data-builtin-title="${t.hasBuiltInCoverTitle ? "1" : "0"}" ${
+          t.id === currentTemplate.id ? "selected" : ""
+        }>${escapeHtml(t.label)} — ${escapeHtml(t.desc)}</option>`
+    )
+    .join("");
 
   const content = `
     <div class="space-y-5 text-left">
-      <p class="text-sm text-gray-600">首次打印前建议补充关键信息，后续可在“设置事项”中继续修改。</p>
+      <p class="text-sm text-gray-600">首次导出 PDF 前建议确认以下设置，后续可在“设置事项 → 礼簿样式设置”中继续调整。</p>
       <div>
         <label class="block text-sm font-medium text-gray-700 mb-1">记账人 <span class="text-xs text-red-400">(建议填写，非必填)</span></label>
         <input id="print-first-recorder" type="text" class="w-full p-2 border rounded themed-ring" maxlength="30" value="${escapeHtml(event.recorder || "")}" placeholder="示例：王五">
       </div>
       <div>
-        <span class="block text-sm font-medium text-gray-700 mb-1">PDF渲染方式</span>
-        ${engineHtml}
-        <p class="text-xs text-gray-500 mt-1.5">提示：使用“浏览器另存为PDF”时，请在打印弹窗中勾选“背景图形”以显示礼簿背景。</p>
-        <div class="mt-3 space-y-2">
-          <span class="block text-sm font-medium text-gray-700 mb-1">礼簿附页选项</span>
-          <div class="flex gap-2 text-sm flex-wrap text-gray-700">
-            <label class="flex items-center gap-2"><input id="print-init-cover" type="checkbox" class="w-4 h-4 themed-ring rounded" ${currentOptions.printCover ? "checked" : ""}><span>封面</span></label>
-            <label class="flex items-center gap-2"><input id="print-init-show-cover-title" type="checkbox" class="w-4 h-4 themed-ring rounded" ${currentOptions.showCoverTitle ? "checked" : ""}><span>封面标题</span></label>
-            <label class="flex items-center gap-2"><input id="print-init-appendix" type="checkbox" class="w-4 h-4 themed-ring rounded" ${currentOptions.printAppendix ? "checked" : ""}><span>备注附录</span></label>
-            <label class="flex items-center gap-2"><input id="print-init-summary" type="checkbox" class="w-4 h-4 themed-ring rounded" ${currentOptions.printSummary ? "checked" : ""}><span>总计页</span></label>
-            <label class="flex items-center gap-2"><input id="print-init-end-page" type="checkbox" class="w-4 h-4 themed-ring rounded" ${currentOptions.printEndPage ? "checked" : ""}><span>封底</span></label>
-          </div>
+        <label for="print-init-template" class="block text-sm font-medium text-gray-700 mb-1">PDF 模板</label>
+        <select id="print-init-template" class="w-full p-2 border rounded themed-ring text-sm">
+          ${templateOptions}
+        </select>
+        <p class="text-xs text-gray-500 mt-1">模板决定 PDF 封面与封底样式；已自带标题的封面会自动取消叠加事项标题，可手动勾选恢复。</p>
+      </div>
+      <div>
+        <span class="block text-sm font-medium text-gray-700 mb-1">礼簿附页选项</span>
+        <div class="flex gap-2 text-sm flex-wrap text-gray-700">
+          <label class="flex items-center gap-2"><input id="print-init-cover" type="checkbox" class="w-4 h-4 themed-ring rounded" ${currentOptions.printCover ? "checked" : ""}><span>封面</span></label>
+          <label class="flex items-center gap-2"><input id="print-init-show-cover-title" type="checkbox" class="w-4 h-4 themed-ring rounded" ${currentOptions.showCoverTitle ? "checked" : ""}><span>封面标题</span></label>
+          <label class="flex items-center gap-2"><input id="print-init-appendix" type="checkbox" class="w-4 h-4 themed-ring rounded" ${currentOptions.printAppendix ? "checked" : ""}><span>备注附录</span></label>
+          <label class="flex items-center gap-2"><input id="print-init-summary" type="checkbox" class="w-4 h-4 themed-ring rounded" ${currentOptions.printSummary ? "checked" : ""}><span>总计页</span></label>
+          <label class="flex items-center gap-2"><input id="print-init-end-page" type="checkbox" class="w-4 h-4 themed-ring rounded" ${currentOptions.printEndPage ? "checked" : ""}><span>封底</span></label>
         </div>
-        <p class="text-xs text-gray-400 mt-2">可在“设置事项”中再次调整。</p>
+        <p class="text-xs text-gray-400 mt-2">PDF 由内置 PDF-LIB 引擎生成，兼容电脑与移动端。</p>
       </div>
     </div>`;
 
@@ -71,11 +71,10 @@ export function openPrintInitModal({ store, exportService, modal, notify }) {
           role: "primary",
           keepOpen: true,
           handler: async () => {
-            const selectedEngine = mobile ? "pdf-lib" : contentEl.querySelector('input[name="print-engine-select"]:checked')?.value || "browser";
             const res = await exportService.savePrintSetup({
               recorder: contentEl.querySelector("#print-first-recorder")?.value || "",
+              pdfTemplate: contentEl.querySelector("#print-init-template")?.value || "",
               printOptions: {
-                pdfEngine: selectedEngine,
                 printCover: contentEl.querySelector("#print-init-cover").checked,
                 showCoverTitle: contentEl.querySelector("#print-init-show-cover-title").checked,
                 printAppendix: contentEl.querySelector("#print-init-appendix").checked,
@@ -93,6 +92,15 @@ export function openPrintInitModal({ store, exportService, modal, notify }) {
           },
         },
       ],
+    });
+
+    const templateSelect = contentEl.querySelector("#print-init-template");
+    const showTitleCheckbox = contentEl.querySelector("#print-init-show-cover-title");
+    templateSelect?.addEventListener("change", () => {
+      const opt = templateSelect.selectedOptions[0];
+      if (opt?.dataset.builtinTitle === "1") {
+        showTitleCheckbox.checked = false;
+      }
     });
   });
 }

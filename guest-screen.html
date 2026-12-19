@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, follow" />
     <title>礼簿展示屏</title>
     <script src="./vendor/tailwindcss.js"></script>
     <link href="./vendor/remixicon.css" rel="stylesheet" />
@@ -16,11 +17,11 @@
         <div class="flex flex-1 flex-col min-h-0">
           <div id="alipay-qr-container" class="qr-container" style="display: none">
             <p class="vertical-text">支付宝</p>
-            <img id="qr-alipay-img" src="" alt="Alipay" />
+            <img id="qr-alipay-img" alt="支付宝收款码" title="支付宝收款码" decoding="async" />
           </div>
           <div id="wechat-qr-container" class="qr-container" style="display: none">
             <p class="vertical-text">微信</p>
-            <img id="qr-wechat-img" src="" alt="WeChat Pay" />
+            <img id="qr-wechat-img" alt="微信收款码" title="微信收款码" decoding="async" />
           </div>
         </div>
         <div id="custom-text-display" class="custom-text-area"></div>

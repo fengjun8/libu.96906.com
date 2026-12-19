@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+# /app/ 与 /guest-screen.html 通过页面 meta robots 与 X-Robots-Tag 标记 noindex，这里不屏蔽以便搜索引擎读取 noindex 指令
+Disallow: /docs/
+Disallow: /tests/
+
+Sitemap: https://libu.96906.com/sitemap.xml

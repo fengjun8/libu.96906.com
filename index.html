@@ -3,198 +3,859 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>电子礼簿系统 - 专业版</title>
-    <script src="./vendor/tailwindcss.js"></script>
-    <script src="./vendor/xlsx.full.min.js"></script>
-    <script src="./vendor/crypto-js.min.js"></script>
-    <script src="./vendor/gridjs.umd.js"></script>
-    <script src="./vendor/pdf-lib.min.js"></script>
-    <script src="./vendor/fontkit.umd.min.js"></script>
-    <link href="./vendor/gridjs-mermaid.min.css" rel="stylesheet" />
-    <link href="./vendor/remixicon.css" rel="stylesheet" />
-    <link href="./styles/main.css" rel="stylesheet" />
-    <link rel="preload" href="./assets/page-bg-festive.jpg" as="image" type="image/jpeg" />
-    <link rel="preload" href="./assets/cover-front-festive.jpg" as="image" type="image/jpeg" />
-    <link rel="preload" href="./assets/cover-back-festive.jpg" as="image" type="image/jpeg" />
+    <title>电子礼簿（礼薄）在线版 - 免费婚礼白事礼金记账工具</title>
+    <meta
+      name="description"
+      content="免费在线电子礼簿，也就是常说的礼薄。支持婚礼、白事、寿宴记礼金，自动大写、语音播报、访客副屏，数据本地加密，可导出 PDF 和 Excel。"
+    />
+    <meta name="keywords" content="电子礼簿,电子礼薄,在线礼簿,礼薄在线生成,婚礼礼簿,白事礼簿,礼金记账,礼簿封面" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#b3221c" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="canonical" href="https://libu.96906.com/" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://hm.baidu.com" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="电子礼簿" />
+    <meta property="og:url" content="https://libu.96906.com/" />
+    <meta property="og:title" content="免费电子礼簿（礼薄）在线版｜现场记礼金，数据不出本机" />
+    <meta
+      property="og:description"
+      content="婚礼、白事、寿宴都能用的在线电子礼簿：回车录入、自动大写、语音播报、访客副屏，数据本地加密，可导出 PDF 和 Excel。"
+    />
+    <meta property="og:image" content="https://libu.96906.com/assets/og-cover.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="电子礼簿（礼薄）在线版首页：主屏录入与访客副屏双屏联动演示" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="免费电子礼簿（礼薄）在线版｜现场记礼金，数据不出本机" />
+    <meta
+      name="twitter:description"
+      content="婚礼、白事、寿宴都能用的在线电子礼簿：回车录入、自动大写、语音播报、访客副屏，数据本地加密，可导出 PDF 和 Excel。"
+    />
+    <meta name="twitter:image" content="https://libu.96906.com/assets/og-cover.jpg" />
+    <meta name="twitter:image:alt" content="电子礼簿（礼薄）在线版首页：主屏录入与访客副屏双屏联动演示" />
+    <link rel="stylesheet" href="./styles/landing.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://libu.96906.com/#website",
+            "name": "电子礼簿（礼薄）在线版",
+            "url": "https://libu.96906.com/",
+            "description": "免费在线电子礼簿，支持婚礼、白事、寿宴记礼金，数据本地加密，可导出 PDF 和 Excel。",
+            "inLanguage": "zh-CN",
+            "publisher": { "@id": "https://libu.96906.com/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://libu.96906.com/#organization",
+            "name": "电子礼簿",
+            "url": "https://libu.96906.com/",
+            "image": "https://libu.96906.com/assets/og-cover.jpg"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://libu.96906.com/#webapp",
+            "name": "电子礼簿（礼薄）在线版",
+            "url": "https://libu.96906.com/",
+            "applicationCategory": "UtilitiesApplication",
+            "applicationSubCategory": "礼金记账工具",
+            "operatingSystem": "Web（Chrome / Edge / Safari / Firefox）",
+            "browserRequirements": "需要支持现代浏览器（Chrome / Edge / Safari / Firefox）",
+            "inLanguage": "zh-CN",
+            "isAccessibleForFree": true,
+            "image": "https://libu.96906.com/assets/og-cover.jpg",
+            "description": "免费在线电子礼簿，支持婚礼、白事、寿宴记礼金，自动大写、语音播报、访客副屏，数据本地加密，可导出 PDF 和 Excel。",
+            "isPartOf": { "@id": "https://libu.96906.com/#website" },
+            "publisher": { "@id": "https://libu.96906.com/#organization" },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "CNY"
+            },
+            "featureList": [
+              "回车秒级录入礼金",
+              "重名与重复金额提醒",
+              "自动中文大写金额",
+              "语音播报",
+              "访客副屏投屏与隐私打码",
+              "婚礼、白事、寿宴等多场景主题",
+              "PDF 封面模板与 Excel 导出",
+              "本地 AES-256 加密存储"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://libu.96906.com/#faq",
+            "inLanguage": "zh-CN",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "礼薄和礼簿，到底哪个写法对？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "正确写法是“礼簿”，“簿”指账簿、册子。“礼薄”是常见误写，本站两种写法对应的是同一个工具。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "这个电子礼簿真的免费吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "免费使用，不用注册账号，打开页面即可记账。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "数据存在哪里？会不会丢？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "数据存在你当前设备浏览器的本地存储里，不上传服务器。清理浏览器缓存、重装系统、更换浏览器或忘记管理密码都可能导致数据丢失，请在活动结束后立刻导出 Excel 或 PDF 备份。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "忘记管理密码怎么办？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "密码用于保护数据，丢失后无法找回，我们也无法替你重置。建议设置时写在安全的地方，并及时导出备份。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "没有网络能用吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "页面加载完成后，记账全程在本地运行，不依赖服务器。建议活动前先打开页面并新建好事项，现场就不受网络影响。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "访客副屏怎么用？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "在主屏开启副屏，把副屏窗口拖到外接显示器或电视上即可。副屏会显示最新一笔的全名，历史记录自动打码，也可以展示东家的收款码。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "白事礼簿能用吗？界面合适吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "可以。系统内置“肃穆灰”主题，界面庄重克制，适合白事场合。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "可以导出 Excel 和 PDF 吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "可以。Excel 为标准 .xlsx 报表，含修改日志。PDF 支持自定义字体、封面图和背景，数据量大时自动分卷生成。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "礼簿封面可以自己设计吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "可以。导出 PDF 时可上传封面图、选择内置模板、字体和背景纹理。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "换电脑后数据还能用吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "可以先在原设备导出加密数据文件，再到新设备导入恢复。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?4c975e09ffb49f5a5caa139f61ace0c5";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
   </head>
 
-  <body class="bg-gray-100 flex items-center justify-center min-h-screen theme-festive">
-    <div id="app-container" class="w-full max-w-7xl mx-auto p-4">
-      <!-- 事项选择 / 创建界面 -->
-      <div id="setup-screen" class="bg-white p-8 rounded-lg shadow-xl max-w-2xl mx-auto hidden">
-        <h1 class="text-3xl font-bold text-center themed-header mb-6">电子礼簿系统</h1>
-        <div id="select-event-section" class="mb-8 hidden">
-          <h2 class="text-xl font-semibold mb-4 border-b pb-2">选择事项</h2>
-          <div class="flex items-center space-x-4">
-            <select id="event-selector" class="flex-1 p-3 border rounded-lg focus:ring-2 themed-ring">
-              <option value="">请选择一个事项</option>
-            </select>
-            <button id="unlock-event-btn" type="button" class="themed-button-primary px-6 py-3 rounded-lg transition duration-300">进入</button>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl font-semibold mb-4 border-b pb-2"><span id="or-text">或 </span>创建新事项</h2>
-          <form id="create-event-form" class="space-y-4">
-            <input type="text" id="event-name" placeholder="事项名称 (例如: 张三李四新婚之喜)" required class="w-full p-3 border rounded-lg focus:ring-2 themed-ring" />
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-sm font-medium text-gray-700">开始时间</label>
-                <div class="flex gap-2">
-                  <input type="date" id="start-date" required class="w-full p-3 border rounded-lg focus:ring-2 themed-ring" />
-                  <input type="time" id="start-time" required class="w-full p-3 border rounded-lg focus:ring-2 themed-ring" />
-                </div>
-              </div>
-              <div>
-                <label class="block text-sm font-medium text-gray-700">结束时间</label>
-                <div class="flex gap-2">
-                  <input type="date" id="end-date" required class="w-full p-3 border rounded-lg focus:ring-2 themed-ring" />
-                  <input type="time" id="end-time" required class="w-full p-3 border rounded-lg focus:ring-2 themed-ring" />
-                </div>
-              </div>
-            </div>
-            <input type="text" id="admin-password" placeholder="设置管理密码 (请牢记)" required class="w-full p-3 border rounded-lg focus:ring-2 themed-ring" />
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+        <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></symbol>
+        <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" /></symbol>
+        <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" /></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6M8 13h8M8 17h8" /></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /><path d="M12 9v4M12 17h.01" /></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" /></symbol>
+        <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 0 0 18Z" /></symbol>
+        <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5M12 7v5l3 2" /></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14" /></symbol>
+      </defs>
+    </svg>
 
-            <details class="group">
-              <summary class="cursor-pointer text-sm font-medium text-gray-600 group-hover:text-gray-900 list-none">
-                <div class="flex items-center">
-                  <span>更多设置</span>
-                  <i class="ri-arrow-down-s-line text-lg ml-1 transition-transform transform group-open:rotate-180"></i>
-                </div>
-              </summary>
-              <div class="mt-4 p-4 bg-gray-50 rounded-lg border">
-                <div>
-                  <label for="event-theme" class="block text-sm font-medium text-gray-700">界面风格</label>
-                  <select id="event-theme" class="mt-1 w-full p-3 border rounded-lg focus:ring-2 themed-ring"></select>
-                  <p class="text-xs text-gray-500 mt-2">为不同性质的事项选择合适的界面配色风格。</p>
-                </div>
-                <div class="mt-4">
-                  <label for="event-voice" class="block text-sm font-medium text-gray-700">语音播报音色</label>
-                  <div class="flex items-center gap-2 mt-1">
-                    <select id="event-voice" class="text-sm flex-grow w-full p-3 border rounded-lg focus:ring-2 themed-ring">
-                      <option value="">默认音色</option>
-                    </select>
-                    <button type="button" id="preview-create-voice-btn" class="themed-button-secondary border px-4 py-3 rounded-lg whitespace-nowrap text-sm inline-flex items-center gap-1 shrink-0">
-                      <i class="ri-volume-up-line text-base"></i><span>预览</span>
-                    </button>
-                  </div>
-                  <p class="text-xs text-gray-500 mt-2">选择一个喜欢的播报声音。</p>
-                </div>
-                <div class="mt-4">
-                  <label for="event-recorder" class="block text-sm font-medium text-gray-700">记账人</label>
-                  <input type="text" id="event-recorder" placeholder="记账人 (例如: 王五，选填)" class="w-full mt-1 p-3 border rounded-lg focus:ring-2 themed-ring" />
-                </div>
-              </div>
-            </details>
+    <a class="skip-link" href="#main">跳到主要内容</a>
 
-            <button type="submit" class="w-full themed-button-primary p-3 rounded-lg transition duration-300 font-bold">创建并进入</button>
-          </form>
-        </div>
-      </div>
-
-      <!-- 主界面 -->
-      <div id="main-screen" class="hidden">
-        <div class="flex justify-between items-center mb-4">
-          <div class="flex items-center gap-4">
-            <div class="relative">
-              <div id="event-switcher-trigger" class="flex items-center gap-2 cursor-pointer group">
-                <h1 id="current-event-title" class="text-2xl font-bold themed-dropdown-text max-sm:text-2xl"></h1>
-                <i class="ri-arrow-down-s-line text-2xl themed-dropdown-text"></i>
-              </div>
-              <div id="event-dropdown" class="absolute top-full left-0 mt-2 w-72 bg-white rounded-md shadow-lg z-10 hidden"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- 左侧录入与功能区 -->
-          <div class="lg:col-span-1 bg-white p-6 rounded-lg shadow-lg">
-            <h2 class="text-2xl font-bold mb-4 text-center border-b pb-2">礼金录入</h2>
-            <form id="add-gift-form" class="space-y-4">
-              <input type="text" id="guest-name" placeholder="姓名" required class="w-full p-3 border rounded-lg focus:ring-2 themed-ring" />
-              <input type="number" id="gift-amount" placeholder="金额 (元)" required min="0" max="999999999999" step="0.01" class="w-full p-3 border rounded-lg focus:ring-2 themed-ring" />
-              <div class="flex flex-wrap items-center gap-x-2 gap-y-2">
-                <label class="text-sm font-medium text-gray-700 whitespace-nowrap">收款类型：</label>
-                <div id="payment-type-options" class="flex flex-wrap gap-x-3 gap-y-2"></div>
-              </div>
-              <div class="flex flex-wrap items-center gap-x-1 gap-y-2">
-                <label class="text-sm font-medium text-gray-700 whitespace-nowrap">备注：</label>
-                <div id="remark-preset-buttons" class="flex flex-wrap gap-2"></div>
-              </div>
-              <div id="remark-inputs-container" class="space-y-2"></div>
-              <button type="submit" class="w-full themed-button-primary font-bold p-4 rounded-lg transition duration-300 text-lg">确认录入</button>
-            </form>
-
-            <div class="mt-6 pt-6 border-t">
-              <h3 class="text-xl font-semibold mb-3">功能区</h3>
-              <div class="space-y-3">
-                <div class="relative">
-                  <input type="text" id="search-name" placeholder="按姓名查找..." class="w-full p-3 border rounded-lg focus:ring-2 themed-ring pr-10" />
-                  <i id="search-icon" class="ri-search-line text-xl absolute right-3 top-3 text-gray-400 cursor-pointer"></i>
-                </div>
-                <button id="print-btn" type="button" class="w-full themed-button-primary p-3 rounded-lg">打印/另存为PDF</button>
-                <button id="export-excel-btn" type="button" class="w-full border themed-button-secondary p-3 rounded-lg">导出为 Excel</button>
-                <button id="stats-btn" type="button" class="w-full themed-button-primary p-3 rounded-lg">查看统计</button>
-                <div class="flex items-center justify-between bg-gray-100 p-3 rounded-lg">
-                  <span class="font-medium text-gray-700">语音播报</span>
-                  <label for="speech-toggle" class="relative inline-flex items-center cursor-pointer">
-                    <input type="checkbox" id="speech-toggle" class="sr-only peer" checked />
-                    <div
-                      class="toggle-bg w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all"
-                    ></div>
-                  </label>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 右侧礼簿展示区 -->
-          <div class="lg:col-span-2">
-            <div id="book-container-wrapper" class="gift-book-frame">
-              <div id="book-footer" class="flex justify-between items-center mb-4 flex-wrap gap-y-2">
-                <div class="flex items-center flex-wrap gap-x-4">
-                  <div><span class="font-bold text-md">本页小计:</span> <span id="page-subtotal" class="text-xl font-bold themed-text">￥0.00</span></div>
-                  <div><span class="font-bold text-md">总金额:</span> <span id="total-amount" class="text-xl font-bold themed-text">￥0.00</span></div>
-                  <div><span class="font-bold text-md">总人数:</span> <span id="total-givers" class="text-xl font-bold themed-text">0</span></div>
-                </div>
-                <div class="flex items-center space-x-2 text-lg">
-                  <button id="prev-page-btn" type="button" class="themed-button-primary p-2 disabled:bg-gray-300 rounded-full w-8 h-8 flex items-center justify-center">
-                    <i class="ri-arrow-left-s-line"></i>
-                  </button>
-                  <div id="page-info" class="font-bold flex items-center">第 1 / 1 页</div>
-                  <button id="next-page-btn" type="button" class="themed-button-primary p-2 disabled:bg-gray-300 rounded-full w-8 h-8 flex items-center justify-center">
-                    <i class="ri-arrow-right-s-line"></i>
-                  </button>
-                </div>
-              </div>
-              <div id="gift-book-content"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 右上角悬浮按钮 -->
-    <div class="absolute lg:fixed top-5 right-5 flex gap-3 z-40">
-      <button id="support-btn" type="button" hidden class="bg-white/80 backdrop-blur rounded-full p-2 shadow-sm hover:shadow-md transition-all group" title="联系/支持作者">
-        <i class="ri-heart-3-line text-2xl text-red-500 group-hover:scale-110 transition-transform block"></i>
-      </button>
-      <button id="fullscreen-btn" type="button" class="bg-white/80 backdrop-blur rounded-full p-2 shadow-sm hover:shadow-md transition-all" title="全屏/退出全屏">
-        <i id="fullscreen-icon" class="ri-fullscreen-line text-2xl themed-text themed-dropdown-text"></i>
-      </button>
-    </div>
-
-    <!-- 统一模态框 -->
-    <div id="modal-container" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
-      <div id="modal" class="bg-white p-6 rounded-lg shadow-xl w-full max-w-md">
-        <button id="modal-close-btn" type="button" aria-label="关闭弹窗" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition focus:outline-none">
-          <i class="ri-close-line text-2xl"></i>
+    <header class="site-header" id="top">
+      <div class="container nav-wrap">
+        <a class="brand" href="#top" aria-label="电子礼簿首页">
+          <span class="brand-mark" aria-hidden="true">簿</span>
+          <span class="brand-text">
+            <strong>电子礼簿</strong>
+            <small>免费 · 本地 · 不上传</small>
+          </span>
+        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航菜单">
+          <span></span>
         </button>
-        <h3 id="modal-title" class="text-xl font-bold mb-4 text-center"></h3>
-        <div id="modal-content"></div>
-        <div id="modal-actions" class="mt-6 flex justify-end space-x-3"></div>
+        <nav class="site-nav" id="siteNav" aria-label="主导航">
+          <a href="./app/">在线记账</a>
+          <a href="#scene-wedding">婚礼礼簿</a>
+          <a href="#scene-funeral">白事礼簿</a>
+          <a href="#cover">礼簿封面</a>
+          <a href="#steps">使用教程</a>
+          <a href="#faq">常见问题</a>
+          <a class="nav-cta" href="./app/">立即记账</a>
+        </nav>
       </div>
-    </div>
+    </header>
 
-    <script type="module" src="./src/pages/main.js"></script>
+    <main id="main">
+      <!-- 首屏 -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">免费 · 免注册 · 数据不出本机</p>
+            <h1>电子礼簿（礼薄）在线版<br /><span class="h1-accent">免费记礼金</span></h1>
+            <p class="lead">
+              婚礼、白事、寿宴都能用。回车就记，自动写大写金额，还能把最新一笔投到电视上给宾客核对。数据只存在你自己的设备里。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="./app/">
+                立即开始记账
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+              <a class="btn btn-ghost" href="#demo">看访客副屏演示</a>
+            </div>
+            <ul class="trust-list" aria-label="产品特点">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>免费使用</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>无需注册</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>数据不上传</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>AES-256 加密</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>导出 PDF / Excel</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" id="demo" aria-label="主屏录入与访客副屏双屏联动演示">
+            <div class="demo-main" aria-hidden="true">
+              <div class="demo-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span>主屏 · 现场记账</span>
+                <span>喜庆红主题</span>
+              </div>
+              <div class="demo-main-body">
+                <div class="demo-total">
+                  <span>总金额 <b id="demoTotal">¥2,300.00</b></span>
+                  <span>已记 <b id="demoCount">3</b> 笔</span>
+                </div>
+                <div class="demo-form">
+                  <div class="fake-input">
+                    <label>姓名</label>
+                    <span id="demoName">王小明</span>
+                  </div>
+                  <div class="fake-input">
+                    <label>金额 (元)</label>
+                    <span id="demoAmount">1000</span>
+                  </div>
+                  <button class="demo-form-btn" type="button" tabindex="-1">回车录入</button>
+                </div>
+                <div class="demo-rows" id="demoRows">
+                  <div class="demo-row">
+                    <span class="who"><i>王</i><span>王小明<small>微信</small></span></span>
+                    <span class="money">¥1,000.00</span>
+                  </div>
+                  <div class="demo-row">
+                    <span class="who"><i>李</i><span>李阿姨<small>现金</small></span></span>
+                    <span class="money">¥500.00</span>
+                  </div>
+                  <div class="demo-row">
+                    <span class="who"><i>陈</i><span>陈建国<small>支付宝</small></span></span>
+                    <span class="money">¥800.00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-guest" aria-hidden="true">
+              <div class="demo-bar guest">
+                <span>副屏 · 电视投屏</span>
+                <span class="live-dot">实时</span>
+              </div>
+              <div class="guest-screen">
+                <p class="guest-event">张三 &amp; 李四 新婚志喜</p>
+                <div class="guest-latest" id="guestLatest">
+                  <span>最新一笔</span>
+                  <strong id="guestName">王小明</strong>
+                  <b id="guestAmount">贺礼 ¥1,000.00</b>
+                  <em id="guestText">壹仟元整</em>
+                </div>
+                <ul class="guest-history" id="guestHistory">
+                  <li><span>李**</span><span>贺礼 ¥500.00</span></li>
+                  <li><span>陈**</span><span>贺礼 ¥800.00</span></li>
+                </ul>
+                <div class="guest-foot">
+                  <span class="qr-mock"></span>
+                  <span>收款码 / 自定义提示语</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-caption">
+              <span>① 主屏回车录入</span>
+              <span>→</span>
+              <span>② 副屏实时显示最新一笔</span>
+              <span>→</span>
+              <span>③ 历史记录自动打码</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 痛点 -->
+      <section class="pain">
+        <div class="container">
+          <div class="section-head narrow reveal">
+            <p class="kicker">还在用手写礼簿？</p>
+            <h2>人一多，手写礼簿最容易出这四种错</h2>
+          </div>
+          <div class="pain-grid">
+            <div class="pain-card reveal">
+              <span class="num">一</span>
+              <p>人一多就记串行、记重、记漏，现场一忙根本顾不上核对。</p>
+            </div>
+            <div class="pain-card reveal">
+              <span class="num">二</span>
+              <p>字迹潦草，事后对账全靠回忆，谁送了多少说不清。</p>
+            </div>
+            <div class="pain-card reveal">
+              <span class="num">三</span>
+              <p>纸簿只有一份，弄丢或弄湿就再也找不回来。</p>
+            </div>
+            <div class="pain-card reveal">
+              <span class="num">四</span>
+              <p>想统计总额、按人查询，只能一笔一笔翻纸页。</p>
+            </div>
+          </div>
+          <p class="pain-note reveal">电子礼簿把这些都交给电脑：录入、核对、统计、存档，一次做完。</p>
+        </div>
+      </section>
+
+      <!-- 适用场景 -->
+      <section class="scenes" id="scenes">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="kicker">适用场景</p>
+            <h2>红白喜事，一套系统都能用</h2>
+            <p>两套界面主题 + 多套 PDF 封面模板，按事项性质切换，庄重与喜庆都合适。</p>
+          </div>
+          <div class="scene-grid">
+            <article class="scene-card reveal" id="scene-wedding">
+              <div class="scene-cover">
+                <img src="./assets/template-thumb-wedding.jpg" alt="结婚礼簿封面模板，红底金色囍字" title="结婚礼簿封面模板：红底金色囍字，适合婚宴礼金记账" width="480" height="364" loading="lazy" decoding="async" />
+              </div>
+              <div class="scene-body">
+                <span class="tag red">喜庆红主题</span>
+                <h3>婚礼礼簿</h3>
+                <p>适合婚宴、订婚宴、回门宴。内置「结婚礼簿」「百年好合」等封面模板，红火体面。</p>
+                <a href="./app/">用婚礼主题记账 →</a>
+              </div>
+            </article>
+            <article class="scene-card grey reveal" id="scene-funeral">
+              <div class="scene-cover">
+                <img src="./assets/template-thumb-solemn.jpg" alt="肃穆灰白事礼簿封面模板" title="肃穆灰白事礼簿封面模板，庄重克制，适合白事场合" width="480" height="364" loading="lazy" decoding="async" />
+              </div>
+              <div class="scene-body">
+                <span class="tag grey">肃穆灰主题</span>
+                <h3>白事礼簿</h3>
+                <p>适合丧事、追思场合，界面庄重克制，礼金标签自动切换为「礼金」，不喧宾夺主。</p>
+                <a href="./app/">用白事主题记账 →</a>
+              </div>
+            </article>
+            <article class="scene-card reveal" id="scene-longevity">
+              <div class="scene-cover">
+                <img src="./assets/template-thumb-longevity.jpg" alt="寿宴礼簿封面模板，寿字团花" title="寿宴礼簿封面模板：寿字团花，适合寿宴、满月与升学宴" width="480" height="364" loading="lazy" decoding="async" />
+              </div>
+              <div class="scene-body">
+                <span class="tag gold">寿宴 · 满月</span>
+                <h3>寿宴 / 满月 / 升学宴</h3>
+                <p>寿宴、满月、升学宴，同样的录入流程，按事项分别建账，互不混淆。</p>
+                <a href="#steps">查看使用教程 →</a>
+              </div>
+            </article>
+            <article class="scene-card reveal" id="scene-other">
+              <div class="scene-cover">
+                <img src="./assets/template-thumb-housewarming.jpg" alt="乔迁之喜礼簿封面模板" title="乔迁之喜礼簿封面模板，适合乔迁、开业与生日宴席" width="480" height="364" loading="lazy" decoding="async" />
+              </div>
+              <div class="scene-body">
+                <span class="tag red">其他宴席</span>
+                <h3>乔迁 / 开业 / 生日</h3>
+                <p>乔迁、开业、生日等需要记礼金的场合都能用，PDF 封面可选「乔迁之喜」「生日快乐」。</p>
+                <a href="#cover">查看封面样式 →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 核心功能 -->
+      <section class="features" id="features">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="kicker">核心功能</p>
+            <h2>现场记账需要的功能，都在这里</h2>
+            <p>没有多余的后台和账号体系，打开就能用，录完就能导出带走。</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card reveal">
+              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-pen" /></svg></span>
+              <h3>秒级录入</h3>
+              <p>输入姓名和金额，选好微信、支付宝或现金，按回车就记好。全程键盘操作，宾客排队也不慌。</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg></span>
+              <h3>防记错、防记重</h3>
+              <p>系统实时检测重名和重复金额，提示你再确认一次，避免记重、记错、漏记。</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-book" /></svg></span>
+              <h3>自动中文大写</h3>
+              <p>输入数字，自动生成规范大写，如「壹仟元整」，免去手写和换算，金额按整数分计算不偏差。</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-sound" /></svg></span>
+              <h3>语音播报</h3>
+              <p>记完一笔自动朗读「张三 贺礼 一千元整」，方便现场核对，也更有仪式感。音色与起报金额可调。</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-tv" /></svg></span>
+              <h3>访客副屏</h3>
+              <p>主屏录入，副屏投到外接屏幕或电视。默认隐私模式：只显示最新一笔全名，历史记录自动打码，还能上传收款码。</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-file" /></svg></span>
+              <h3>PDF 与 Excel 导出</h3>
+              <p>内置 PDF 引擎，可选封面模板、字体和背景，数据量大自动分卷；Excel 报表附完整修改记录。</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-theme" /></svg></span>
+              <h3>喜庆红 / 肃穆灰双主题</h3>
+              <p>红事白事一键切换配色与语音文案，白事自动启用庄重克制的界面与「礼金」标签。</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-history" /></svg></span>
+              <h3>审计留痕与加密备份</h3>
+              <p>每次修改都有时间轴，删除是「作废」而非直接清除；支持导出加密数据文件，换设备也能导入恢复。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三步上手 -->
+      <section class="steps" id="steps">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="kicker">三步上手</p>
+            <h2>三步开始记账</h2>
+            <p>不用安装软件，不用注册账号，建议提前在同一台设备上准备好。</p>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card reveal">
+              <h3>新建事项</h3>
+              <p>填写事项名称，选择红白主题，设置<strong>管理密码</strong>。密码请牢记，丢失后无法找回。</p>
+            </article>
+            <article class="step-card reveal">
+              <h3>录入礼金</h3>
+              <p>输入姓名、金额、收款渠道，<strong>回车即记</strong>。需要投屏时开启访客副屏；也可以开启语音播报。</p>
+            </article>
+            <article class="step-card reveal">
+              <h3>导出归档</h3>
+              <p>活动结束后，立即<strong>导出 PDF 或 Excel</strong>，保存到电脑、云盘或微信收藏，别只留在浏览器里。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 礼薄还是礼簿 -->
+      <section class="spelling" id="how-to-write">
+        <div class="container spelling-layout">
+          <div class="spelling-text reveal">
+            <p class="kicker">写法科普</p>
+            <h2>礼薄还是礼簿？哪个才对？</h2>
+            <p>
+              正确写法是<strong>「礼簿」</strong>。「簿」读作 bù，指记事、记账的册子，如账簿、签到簿；<strong>「薄」</strong>读作 báo 或 bó，指厚度小或不浓厚，用在这里是误写。
+            </p>
+            <p>
+              不过日常搜索和书写中，「礼薄」的写法非常常见。所以无论你搜的是电子礼薄、婚礼礼薄、白事礼薄，还是「礼薄怎么写」「礼薄在线生成」，找到的都是这套工具。
+            </p>
+            <div class="tip">
+              <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
+              <span>小技巧：记不住的话，想想「账簿」就对了，都是竹字头。</span>
+            </div>
+          </div>
+          <div class="char-compare reveal" aria-label="礼簿与礼薄写法对比">
+            <div class="char-card wrong">
+              <span class="char">薄</span>
+              <span class="char-label">误写 · báo / bó</span>
+              <p>厚度小、不浓厚</p>
+            </div>
+            <div class="char-card right">
+              <span class="seal" aria-hidden="true">正</span>
+              <span class="char">簿</span>
+              <span class="char-label">正确 · bù</span>
+              <p>账簿、册子，竹字头</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 礼簿封面 -->
+      <section class="covers" id="cover">
+        <div class="container covers-layout">
+          <div class="cover-showcase reveal" aria-label="内置 PDF 封面模板示例">
+            <figure>
+              <img src="./assets/template-thumb-wedding.jpg" alt="婚礼礼簿封面：结婚礼簿" title="婚礼礼簿封面示例：结婚礼簿" width="480" height="364" loading="lazy" decoding="async" />
+              <figcaption>婚礼 · 结婚礼簿</figcaption>
+            </figure>
+            <figure>
+              <img src="./assets/template-thumb-longevity.jpg" alt="寿宴礼簿封面：寿字团花" title="寿宴礼簿封面示例：寿字团花" width="480" height="364" loading="lazy" decoding="async" />
+              <figcaption>寿宴 · 寿</figcaption>
+            </figure>
+            <figure>
+              <img src="./assets/template-thumb-classic.jpg" alt="经典喜庆礼簿封面" title="经典喜庆礼簿封面示例" width="480" height="364" loading="lazy" decoding="async" />
+              <figcaption>通用 · 经典礼簿</figcaption>
+            </figure>
+          </div>
+          <div class="cover-copy reveal">
+            <p class="kicker">礼簿封面</p>
+            <h2>礼簿封面怎么写？</h2>
+            <p class="cover-note">
+              封面通常写明用途和事由，字数宜精简、字体宜端正。下面这些常见写法可以直接参考：
+            </p>
+            <dl class="cover-examples">
+              <div class="cover-example">
+                <dt>婚礼</dt>
+                <dd>礼簿 / 喜庆礼簿 / 新婚志喜 / 百年好合</dd>
+              </div>
+              <div class="cover-example">
+                <dt>寿宴</dt>
+                <dd>寿礼簿 / 贺寿礼簿 / 福寿康宁</dd>
+              </div>
+              <div class="cover-example">
+                <dt>满月宴</dt>
+                <dd>弥月之喜 / 贺礼簿</dd>
+              </div>
+              <div class="cover-example">
+                <dt>白事</dt>
+                <dd>奠仪簿 / 吊唁簿 / 追思礼簿</dd>
+              </div>
+            </dl>
+            <p class="cover-note">
+              电子礼簿导出 PDF 时，可以选择内置封面模板，也可以上传自己的封面图、选择字体与背景，做成一份像样的电子留念。
+              <a href="./app/">去导出 PDF 看看 →</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 数据安全 -->
+      <section class="security" id="security">
+        <div class="container">
+          <div class="security-text reveal">
+            <p class="kicker">数据安全</p>
+            <h2>你的账，只在你自己手里</h2>
+            <p>
+              打开页面后，所有数据都保存在你当前设备的浏览器中，不会上传到服务器。礼金明细采用 AES-256 加密存储，管理密码采用 SHA-256 哈希保护，设备丢失、文件被拷走也难以直接读取。
+            </p>
+            <ul class="security-points">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg><span>AES-256 加密明细，本地 IndexedDB 存储</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg><span>管理密码 SHA-256 哈希，敏感操作二次校验</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-down" /></svg><span>支持导出加密备份文件跨设备恢复</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-book" /></svg><span>修改留痕，删除记录为作废可追溯</span></li>
+            </ul>
+          </div>
+          <div class="warning-box reveal" role="note" aria-label="数据丢失风险提示">
+            <p class="warning-title">
+              <svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg>
+              请务必注意
+            </p>
+            <ul>
+              <li>浏览器数据会因清理缓存、重装系统、更换浏览器或更换访问域名/端口而隔离或丢失。</li>
+              <li>管理密码丢失后无法找回，我们也无法帮你重置或恢复数据。</li>
+              <li>本工具为现场临时记账用途，不作为长期数据存储载体。</li>
+            </ul>
+            <p class="warning-strong">活动结束后，请立刻导出 Excel 或 PDF 并另存备份。重要场合建议使用同一台设备、同一个浏览器完成全程记账。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 常见问题 -->
+      <section class="faq" id="faq">
+        <div class="container">
+          <div class="section-head center reveal">
+            <p class="kicker">常见问题</p>
+            <h2>关于电子礼簿，你可能想知道</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item reveal" open>
+              <summary>礼薄和礼簿，到底哪个写法对？</summary>
+              <div class="faq-answer">正确写法是「礼簿」，「簿」指账簿、册子。「礼薄」是常见误写，本站两种写法对应的是同一个工具。</div>
+            </details>
+            <details class="faq-item reveal">
+              <summary>这个电子礼簿真的免费吗？</summary>
+              <div class="faq-answer">免费使用，不用注册账号，打开页面即可记账。</div>
+            </details>
+            <details class="faq-item reveal">
+              <summary>数据存在哪里？会不会丢？</summary>
+              <div class="faq-answer">数据存在你当前设备浏览器的本地存储里，不上传服务器。清理浏览器缓存、重装系统、更换浏览器或忘记管理密码都可能导致数据丢失，请在活动结束后立刻导出 Excel 或 PDF 备份。</div>
+            </details>
+            <details class="faq-item reveal">
+              <summary>忘记管理密码怎么办？</summary>
+              <div class="faq-answer">密码用于保护数据，丢失后无法找回，我们也无法替你重置。建议设置时写在安全的地方，并及时导出备份。</div>
+            </details>
+            <details class="faq-item reveal">
+              <summary>没有网络能用吗？</summary>
+              <div class="faq-answer">页面加载完成后，记账全程在本地运行，不依赖服务器。建议活动前先打开页面并新建好事项，现场就不受网络影响。</div>
+            </details>
+            <details class="faq-item reveal">
+              <summary>访客副屏怎么用？</summary>
+              <div class="faq-answer">在主屏开启副屏，把副屏窗口拖到外接显示器或电视上即可。副屏会显示最新一笔的全名，历史记录自动打码，也可以展示东家的收款码。</div>
+            </details>
+            <details class="faq-item reveal">
+              <summary>白事礼簿能用吗？界面合适吗？</summary>
+              <div class="faq-answer">可以。系统内置「肃穆灰」主题，界面庄重克制，适合白事场合。</div>
+            </details>
+            <details class="faq-item reveal">
+              <summary>可以导出 Excel 和 PDF 吗？</summary>
+              <div class="faq-answer">可以。Excel 为标准 .xlsx 报表，含修改日志。PDF 支持自定义字体、封面图和背景，数据量大时自动分卷生成。</div>
+            </details>
+            <details class="faq-item reveal">
+              <summary>礼簿封面可以自己设计吗？</summary>
+              <div class="faq-answer">可以。导出 PDF 时可上传封面图、选择内置模板、字体和背景纹理。</div>
+            </details>
+            <details class="faq-item reveal">
+              <summary>换电脑后数据还能用吗？</summary>
+              <div class="faq-answer">可以先在原设备导出加密数据文件，再到新设备导入恢复。</div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 底部 CTA -->
+      <section class="cta" id="start">
+        <div class="container">
+          <div class="cta-panel reveal">
+            <div>
+              <h2>现在就开始，记一场不出错的礼金</h2>
+              <p>免费、免注册、数据在自己手里。建议提前打开并新建好事项。</p>
+            </div>
+            <a class="btn btn-light" href="./app/">
+              立即开始记账
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand" href="#top" aria-label="返回顶部">
+              <span class="brand-mark" aria-hidden="true">簿</span>
+              <span class="brand-text">
+                <strong>电子礼簿</strong>
+                <small>免费在线礼金记账工具</small>
+              </span>
+            </a>
+            <p>婚礼礼簿 · 白事礼簿 · 礼簿封面 · 使用教程 · 常见问题。现场临时记账工具，数据本地保存，活动结束请及时导出备份。</p>
+          </div>
+          <nav class="footer-links" aria-label="页脚导航">
+            <a href="./app/">在线记账</a>
+            <a href="#scene-wedding">婚礼礼簿</a>
+            <a href="#scene-funeral">白事礼簿</a>
+            <a href="#cover">礼簿封面</a>
+            <a href="#steps">使用教程</a>
+            <a href="#faq">常见问题</a>
+            <a href="./about/">关于本站</a>
+            <a href="https://github.com/jingguanzhang/gift-book/issues" target="_blank" rel="noopener noreferrer">联系我们</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            <a href="./about/">关于本站 · 开源声明与隐私说明</a> ｜ 电子礼簿为现场临时记账工具，数据保存在本地浏览器，活动结束后请及时导出备份。
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+
+        // 顶部导航：滚动阴影、移动端展开/收起
+        var header = document.getElementById("top");
+        var navToggle = document.getElementById("navToggle");
+        var nav = document.getElementById("siteNav");
+
+        var onScroll = function () {
+          header.classList.toggle("scrolled", window.scrollY > 8);
+        };
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+
+        if (navToggle && nav) {
+          navToggle.addEventListener("click", function () {
+            var open = nav.classList.toggle("open");
+            navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+          nav.addEventListener("click", function (event) {
+            if (event.target.closest("a")) {
+              nav.classList.remove("open");
+              navToggle.setAttribute("aria-expanded", "false");
+            }
+          });
+          document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && nav.classList.contains("open")) {
+              nav.classList.remove("open");
+              navToggle.setAttribute("aria-expanded", "false");
+            }
+          });
+        }
+
+        // 滚动出现动画
+        var reveals = document.querySelectorAll(".reveal");
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion || !("IntersectionObserver" in window)) {
+          reveals.forEach(function (el) {
+            el.classList.add("is-visible");
+          });
+        } else {
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+          );
+          reveals.forEach(function (el) {
+            observer.observe(el);
+          });
+        }
+
+        // 副屏演示：循环切换最新一笔，模拟主副屏同步
+        var demoData = [
+          { name: "王小明", amount: 1000, text: "壹仟元整", type: "微信" },
+          { name: "李阿姨", amount: 500, text: "伍佰元整", type: "现金" },
+          { name: "陈建国", amount: 800, text: "捌佰元整", type: "支付宝" },
+          { name: "赵敏", amount: 2000, text: "贰仟元整", type: "微信" },
+          { name: "周叔叔", amount: 600, text: "陆佰元整", type: "现金" }
+        ];
+        var total = 2300;
+        var count = 3;
+        var cursor = 0;
+        var demoRows = document.getElementById("demoRows");
+        var guestHistory = document.getElementById("guestHistory");
+        var guestLatest = document.getElementById("guestLatest");
+        var demoTotal = document.getElementById("demoTotal");
+        var demoCount = document.getElementById("demoCount");
+        var demoName = document.getElementById("demoName");
+        var demoAmount = document.getElementById("demoAmount");
+        var guestName = document.getElementById("guestName");
+        var guestAmount = document.getElementById("guestAmount");
+        var guestText = document.getElementById("guestText");
+
+        var maskName = function (name) {
+          if (!name) return "";
+          if (name.length <= 2) return name.charAt(0) + "*";
+          return name.charAt(0) + "**";
+        };
+
+        var updateDemo = function () {
+          if (!demoRows || !guestLatest) return;
+          var next = demoData[cursor % demoData.length];
+          var prev = demoData[(cursor + demoData.length - 1) % demoData.length];
+          cursor += 1;
+
+          total += next.amount;
+          count += 1;
+          if (demoTotal) demoTotal.textContent = "¥" + total.toLocaleString("zh-CN", { minimumFractionDigits: 2 });
+          if (demoCount) demoCount.textContent = String(count);
+          if (demoName) demoName.textContent = next.name;
+          if (demoAmount) demoAmount.textContent = String(next.amount);
+
+          guestLatest.classList.add("is-switching");
+          window.setTimeout(function () {
+            if (guestName) guestName.textContent = next.name;
+            if (guestAmount) guestAmount.textContent = "贺礼 ¥" + next.amount.toLocaleString("zh-CN", { minimumFractionDigits: 2 });
+            if (guestText) guestText.textContent = next.text;
+            guestLatest.classList.remove("is-switching");
+          }, 220);
+
+          if (guestHistory) {
+            var oldItem = document.createElement("li");
+            oldItem.innerHTML = "<span></span><span></span>";
+            oldItem.children[0].textContent = maskName(prev.name);
+            oldItem.children[1].textContent = "贺礼 ¥" + prev.amount.toLocaleString("zh-CN", { minimumFractionDigits: 2 });
+            guestHistory.insertBefore(oldItem, guestHistory.firstChild);
+            while (guestHistory.children.length > 3) guestHistory.removeChild(guestHistory.lastChild);
+          }
+
+          var row = document.createElement("div");
+          row.className = "demo-row is-new";
+          row.innerHTML =
+            '<span class="who"><i></i><span><span></span><small></small></span></span><span class="money"></span>';
+          row.querySelector("i").textContent = next.name.charAt(0);
+          var nameWrap = row.querySelector(".who > span");
+          nameWrap.querySelector("span").textContent = next.name;
+          nameWrap.querySelector("small").textContent = next.type;
+          row.querySelector(".money").textContent =
+            "¥" + next.amount.toLocaleString("zh-CN", { minimumFractionDigits: 2 });
+          demoRows.insertBefore(row, demoRows.firstChild);
+          while (demoRows.children.length > 4) demoRows.removeChild(demoRows.lastChild);
+        };
+
+        if (!reduceMotion) {
+          window.setInterval(function () {
+            if (!document.hidden) updateDemo();
+          }, 3200);
+        }
+      })();
+    </script>
   </body>
 </html>

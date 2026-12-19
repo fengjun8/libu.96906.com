@@ -1,3 +1,4 @@
+import { getPdfTemplatesForTheme } from "../config/pdfTemplates.js";
 import { APP_EVENTS } from "../core/eventBus.js";
 import { clampItemsPerPage, mergePrintOptions } from "../domain/event.js";
 import { buildCustomStyleDiff } from "../domain/style.js";
@@ -110,14 +111,21 @@ export class StyleService {
       const nextPrintOptions = {
         ...mergePrintOptions(event.printOptions),
         ...payload.printOptions,
-        pdfEngine: event.printOptions?.pdfEngine || "browser",
       };
+      const allowedTemplates = getPdfTemplatesForTheme(event.theme);
+      const requestedTemplate = typeof payload.pdfTemplate === "string" ? payload.pdfTemplate : "";
+      const nextPdfTemplate = allowedTemplates.some((t) => t.id === requestedTemplate)
+        ? requestedTemplate
+        : allowedTemplates.some((t) => t.id === event.pdfTemplate)
+          ? event.pdfTemplate
+          : allowedTemplates[0].id;
 
       const updated = {
         ...event,
         itemsPerPage: nextItemsPerPage,
         customStyle: nextStyle,
         coverType: nextCoverType,
+        pdfTemplate: nextPdfTemplate,
         printOptions: nextPrintOptions,
       };
       if (nextStyle.pdfFallback?.font && updated.customPdfFontName) {

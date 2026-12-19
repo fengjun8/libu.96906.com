@@ -1,0 +1,20 @@
+# 本地工具与备份目录
+.workbuddy/
+backup/
+.trae/
+.migration/
+.trae-html-share-packages/
+
+# 系统与依赖缓存
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
+
+# 原始高清封面素材（已生成部署用 JPG，不参与网站部署）
+/assets/hunli.png
+/assets/hunli2.png
+/assets/qiaoqian.png
+/assets/shou.png
+/assets/sr.png
+/assets/cover-back-festive.png

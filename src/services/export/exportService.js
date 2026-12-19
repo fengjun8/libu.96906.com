@@ -2,7 +2,6 @@ import { CONFIG } from "../../config/constants.js";
 import { APP_EVENTS } from "../../core/eventBus.js";
 import { mergePrintOptions } from "../../domain/event.js";
 import { computeTotals } from "../../domain/gift.js";
-import { isMobile } from "../../shared/env.js";
 
 /**
  * 导出与打印调度服务（基于 Registry 分派，内置解密守卫、防重入与分批计算）
@@ -36,7 +35,7 @@ export class ExportService {
   /**
    * 保存首次打印初始化配置
    */
-  async savePrintSetup({ recorder, printOptions }) {
+  async savePrintSetup({ recorder, printOptions, pdfTemplate }) {
     const event = this.store.get("currentEvent");
     if (!event) return { ok: false, error: "当前未打开事项。" };
 
@@ -44,6 +43,7 @@ export class ExportService {
       const updated = {
         ...event,
         recorder: String(recorder || "").trim(),
+        ...(typeof pdfTemplate === "string" && pdfTemplate ? { pdfTemplate } : {}),
         printOptions: {
           ...mergePrintOptions(event.printOptions),
           ...printOptions,
@@ -104,10 +104,7 @@ export class ExportService {
   }
 
   getActivePrintEngineId() {
-    if (isMobile()) return "pdf-lib";
-    const event = this.store.get("currentEvent");
-    const selected = event?.printOptions?.pdfEngine || "browser";
-    return this.registry.has(selected) ? selected : "browser";
+    return "pdf-lib";
   }
 
   /**

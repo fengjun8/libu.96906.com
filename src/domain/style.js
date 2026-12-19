@@ -2,12 +2,12 @@ import { getTheme } from "../config/themes.js";
 
 /** 样式设置界面各字段元数据 */
 export const STYLE_FIELD_CONFIGS = Object.freeze([
-  { key: "name", label: "礼簿页姓名", kind: "std", cssPrefix: "name", defaultFontLabel: "默认（屏幕楷体 / PDF马善政）" },
-  { key: "type", label: "礼簿页标签 (礼金/贺礼)", kind: "std", cssPrefix: "type", defaultFontLabel: "默认（思源宋体）" },
-  { key: "amountChinese", label: "礼簿页（大写金额）", kind: "std", cssPrefix: "amount-chinese", defaultFontLabel: "默认（屏幕楷体 / PDF马善政）" },
-  { key: "coverText", label: "封面页标题", kind: "std", cssPrefix: "cover-text", defaultFontLabel: "系统默认字体" },
-  { key: "remarkMeta", label: "小字样式 (地址/关系/电话)", kind: "std", cssPrefix: "remark-meta", defaultFontLabel: "系统默认字体" },
-  { key: "pageInfo", label: "基础样式", kind: "page-info", cssPrefix: "page-info", defaultFontLabel: "系统默认字体" },
+  { key: "name", label: "礼簿页姓名", kind: "std", cssPrefix: "name", defaultFontLabel: "默认（楷体）" },
+  { key: "type", label: "礼簿页标签 (礼金/贺礼)", kind: "std", cssPrefix: "type", defaultFontLabel: "默认（楷体）" },
+  { key: "amountChinese", label: "礼簿页（大写金额）", kind: "std", cssPrefix: "amount-chinese", defaultFontLabel: "默认（楷体）" },
+  { key: "coverText", label: "封面页标题", kind: "std", cssPrefix: "cover-text", defaultFontLabel: "默认（楷体）" },
+  { key: "remarkMeta", label: "小字样式 (地址/关系/电话)", kind: "std", cssPrefix: "remark-meta", defaultFontLabel: "默认（楷体）" },
+  { key: "pageInfo", label: "基础样式", kind: "page-info", cssPrefix: "page-info", defaultFontLabel: "默认（楷体）" },
 ]);
 
 /** 姓名格备注小字默认显示开关 */

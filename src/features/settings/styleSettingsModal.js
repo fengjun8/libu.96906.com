@@ -1,4 +1,5 @@
 import { CONFIG } from "../../config/constants.js";
+import { getPdfTemplatesForTheme, resolvePdfTemplate } from "../../config/pdfTemplates.js";
 import { getItemsPerPage, mergePrintOptions } from "../../domain/event.js";
 import { getStyleDefaults, resolveRemarkDisplay, STYLE_FIELD_CONFIGS } from "../../domain/style.js";
 import { revokeObjectUrl } from "../../shared/download.js";
@@ -69,6 +70,21 @@ export async function openStyleSettingsModal({ store, styleService, modal, notif
   const remarkDisplay = resolveRemarkDisplay(style);
   const pdfFallbackFont = style.pdfFallback?.font || "";
   const cachedFonts = styleService.getCachedFonts().length > 0 ? styleService.getCachedFonts() : style.localFonts || [];
+  const pdfTemplates = getPdfTemplatesForTheme(event.theme);
+  const currentTemplateId = resolvePdfTemplate(event).id;
+  const templateCardsHtml = pdfTemplates
+    .map(
+      (t) => `
+      <label class="cursor-pointer block">
+        <input type="radio" name="style-pdf-template" value="${escapeHtml(t.id)}" data-builtin-title="${t.hasBuiltInCoverTitle ? "1" : "0"}" class="sr-only peer" ${t.id === currentTemplateId ? "checked" : ""}>
+        <div class="rounded-lg border-2 border-gray-200 p-2 bg-white peer-checked:border-[var(--button-bg-color)] peer-checked:ring-2 peer-checked:ring-[var(--primary-ring-color)] transition">
+          <img src="${escapeHtml(t.thumb)}" alt="${escapeHtml(t.label)}" class="w-full aspect-[1.414/1] object-cover rounded mb-2 bg-gray-100" loading="lazy">
+          <p class="text-sm font-bold text-gray-800 text-center">${escapeHtml(t.label)}</p>
+          <p class="text-[11px] text-gray-500 text-center mt-0.5">${escapeHtml(t.desc)}</p>
+        </div>
+      </label>`
+    )
+    .join("");
 
   const { bgUrl, coverUrl } = await styleService.loadCurrentAssetUrls();
   const previewUrls = [bgUrl, coverUrl].filter(Boolean);
@@ -144,6 +160,14 @@ export async function openStyleSettingsModal({ store, styleService, modal, notif
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="p-3 rounded border border-gray-200">
+        <div class="flex items-center justify-between mb-2 gap-2 flex-wrap">
+          <label class="block text-sm font-bold text-gray-700">PDF 封面模板</label>
+          <span class="text-xs text-gray-500">模板自带标题时会自动取消叠加封面标题；启用自定义封面图时以自定义封面为准</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">${templateCardsHtml}</div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -259,6 +283,7 @@ export async function openStyleSettingsModal({ store, styleService, modal, notif
             coverFile: contentEl.querySelector("#style-cover-upload")?.files[0] || null,
             coverRemoved: contentEl.querySelector("#style-cover-preview-area").classList.contains("hidden"),
             coverCustom: contentEl.querySelector("#style-cover-toggle").checked,
+            pdfTemplate: contentEl.querySelector('input[name="style-pdf-template"]:checked')?.value || "",
             printOptions: {
               printCover: contentEl.querySelector("#style-print-cover").checked,
               showCoverTitle: contentEl.querySelector("#style-show-cover-title").checked,
@@ -315,6 +340,14 @@ export async function openStyleSettingsModal({ store, styleService, modal, notif
   const coverSection = contentEl.querySelector("#style-cover-section");
   coverToggle?.addEventListener("change", () => {
     coverSection.classList.toggle("hidden", !coverToggle.checked);
+  });
+
+  const showCoverTitleCheckbox = contentEl.querySelector("#style-show-cover-title");
+  contentEl.querySelectorAll('input[name="style-pdf-template"]').forEach((radio) => {
+    radio.addEventListener("change", () => {
+      if (!radio.checked || !showCoverTitleCheckbox) return;
+      showCoverTitleCheckbox.checked = radio.dataset.builtinTitle !== "1";
+    });
   });
 
   contentEl.querySelectorAll('input[type="color"]').forEach((input) => {

@@ -1,3 +1,4 @@
+import { resolvePdfTemplate } from "../../config/pdfTemplates.js";
 import { getTheme } from "../../config/themes.js";
 import { getItemsPerPage, mergePrintOptions } from "../../domain/event.js";
 import { formatRemarkText, normalizeRemarkData } from "../../domain/remark.js";
@@ -18,10 +19,11 @@ export function createPdfLibExporter({ assetCache, localFonts }) {
       const tempUrls = [];
       try {
         const theme = getTheme(event.theme);
+        const template = resolvePdfTemplate(event);
         const customStyle = event.customStyle || {};
         const giftBookStyles = resolvePdfStyles(event.theme, customStyle);
 
-        let coverImageUrl = theme.assets.coverFront;
+        let coverImageUrl = template.coverFront;
         if (event.coverType === "custom") {
           const cached = await assetCache.getCoverUrl(event.id);
           if (cached) {
@@ -30,7 +32,7 @@ export function createPdfLibExporter({ assetCache, localFonts }) {
           }
         }
 
-        let bgImageUrl = theme.assets.pageBg;
+        let bgImageUrl = template.pageBg;
         const cachedBg = await assetCache.getBackgroundUrl(event.id);
         if (cachedBg) {
           tempUrls.push(cachedBg);
@@ -52,7 +54,7 @@ export function createPdfLibExporter({ assetCache, localFonts }) {
           ...printOptions,
           coverImage: coverImageUrl,
           backgroundImage: bgImageUrl,
-          backCoverImage: theme.assets.coverBack,
+          backCoverImage: template.coverBack,
           title: event.name,
           subtitle: dateInfo.formattedDisplay,
           recorder: event.recorder || null,

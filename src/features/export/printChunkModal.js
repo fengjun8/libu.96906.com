@@ -6,7 +6,7 @@ export function openPrintChunkModal({ chunks, modal, onRunChunk }) {
     .map((chunk, i) => {
       const startRecord = chunk.start + 1;
       const endRecord = chunk.end;
-      const label = `打印第 ${i + 1} 部分 (记录 ${startRecord} - ${endRecord})`;
+      const label = `导出第 ${i + 1} 部分 (记录 ${startRecord} - ${endRecord})`;
       return `
         <div class="print-chunk-item flex justify-between items-center p-3 rounded-lg cursor-pointer themed-link-hover" data-chunk-index="${i}">
           <span class="main-text">${label}</span>
@@ -16,11 +16,11 @@ export function openPrintChunkModal({ chunks, modal, onRunChunk }) {
     .join("");
 
   const content = `
-    <p class="mb-4 text-sm text-gray-700">由于礼金记录数较多，为防止渲染时卡死，需要分批打印导出，请选择要导出的部分：</p>
+    <p class="mb-4 text-sm text-gray-700">由于礼金记录数较多，为防止渲染时卡死，需要分批导出 PDF，请选择要导出的部分：</p>
     <div class="space-y-2 border rounded-lg p-2 max-h-[50vh] overflow-y-auto">${itemsHtml}</div>`;
 
   const { contentEl } = modal.open({
-    title: "分批打印/导出PDF",
+    title: "分批导出 PDF",
     content,
     size: "sm",
     actions: [{ text: "关闭", className: "themed-button-secondary border px-4 py-2 rounded", role: "secondary" }],
